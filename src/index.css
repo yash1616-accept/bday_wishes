@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #1E5631;
+  --color-forest-dark: #143D22;
+  --color-leaf: #4C9A2A;
+  --color-leaf-dark: #3B7C20;
+  --color-cream: #FFF8E7;
+  --color-cream-deep: #F4E6C4;
+  --color-wood: #8B5A2B;
+  --color-wood-dark: #633D19;
+  --color-wood-light: #B68049;
+  --color-gold: #F4C430;
+  --color-gold-soft: #FBE48B;
+
+  --font-display: "Fredoka", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-sans: "Nunito", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #10321C;
+  }
+
+  h1, h2, h3, h4, legend {
+    font-family: var(--font-display);
+  }
+}
+
+/* Deep sunlit rainforest canopy backdrop from top to bottom */
+.safari-backdrop {
+  background-color: #133921;
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% 6%, rgba(244, 196, 48, 0.24) 0%, transparent 65%),
+    radial-gradient(circle at 14% 34%, rgba(76, 154, 42, 0.28) 0%, transparent 38%),
+    radial-gradient(circle at 86% 48%, rgba(76, 154, 42, 0.25) 0%, transparent 40%),
+    radial-gradient(circle at 20% 78%, rgba(244, 196, 48, 0.14) 0%, transparent 38%),
+    linear-gradient(
+      180deg,
+      #0F2F1B 0%,
+      #1A4D2B 22%,
+      #1E5631 52%,
+      #174527 80%,
+      #0F2E1A 100%
+    );
+}
+
+/* Carved wood texture for signposts & headers */
+.wood-signpost {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 248, 231, 0.04) 0px,
+      rgba(255, 248, 231, 0.04) 3px,
+      transparent 3px,
+      transparent 14px
+    ),
+    linear-gradient(180deg, #9B6734 0%, #8B5A2B 55%, #6A411C 100%);
+  border: 2px solid #F4C430;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 231, 0.28),
+    0 8px 20px rgba(8, 26, 14, 0.38);
+}
+
+/* Artisanal invitation wooden-framed plaque */
+.invite-plaque {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(244, 196, 48, 0.18) 0%, transparent 55%),
+    linear-gradient(180deg, #FFFDF8 0%, #FFF8E7 72%, #F6E6C2 100%);
+  border: 6px solid #8B5A2B;
+  box-shadow:
+    inset 0 0 0 3px #C18D54,
+    inset 0 0 0 5px rgba(244, 196, 48, 0.5),
+    0 24px 60px rgba(6, 22, 12, 0.52),
+    0 8px 22px rgba(99, 61, 25, 0.28);
+}
+
+/* Warm parchment scroll */
+.parchment-sheet {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(244, 196, 48, 0.14) 0%, transparent 48%),
+    linear-gradient(180deg, #FFFDF7 0%, #FFF8E7 62%, #F4E1B8 100%);
+  box-shadow:
+    inset 0 0 28px rgba(139, 90, 43, 0.14),
+    0 16px 36px rgba(6, 22, 12, 0.42);
+}
+
+.wood-dowel {
+  background: linear-gradient(180deg, #C9965E 0%, #8B5A2B 50%, #5B3716 100%);
+  box-shadow: 0 5px 12px rgba(6, 22, 12, 0.45);
+}
+
+/* Clean tactile jungle-framed cards */
+.editorial-card {
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF8E7 100%);
+  border: 3px solid #8B5A2B;
+  box-shadow:
+    inset 0 0 0 2px rgba(244, 196, 48, 0.32),
+    0 14px 32px rgba(6, 22, 12, 0.35);
+}
+
+@keyframes twinkleGlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.bulb-twinkle-1 {
+  animation: twinkleGlow 2.8s ease-in-out infinite;
+}
+.bulb-twinkle-2 {
+  animation: twinkleGlow 2.8s ease-in-out 0.9s infinite;
+}
+.bulb-twinkle-3 {
+  animation: twinkleGlow 2.8s ease-in-out 1.8s infinite;
+}
+
+@keyframes leafSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.animate-leaf-sway {
+  animation: leafSway 6.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-leaf-sway-slow {
+  animation: leafSway 8.5s ease-in-out 1.4s infinite;
+  transform-origin: top center;
+}
+
+@keyframes fireflyFloat {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(0px) scale(0.95);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(-10px) scale(1.15);
+  }
+}
+
+.animate-firefly {
+  animation: fireflyFloat 4.6s ease-in-out infinite;
+}
+
+.wishes-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.wishes-scroll::-webkit-scrollbar-track {
+  background: #F4E6C4;
+  border-radius: 999px;
+}
+.wishes-scroll::-webkit-scrollbar-thumb {
+  background: #B68049;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bulb-twinkle-1,
+  .bulb-twinkle-2,
+  .bulb-twinkle-3,
+  .animate-leaf-sway,
+  .animate-leaf-sway-slow,
+  .animate-firefly {
+    animation: none !important;
+  }
+}
