@@ -10,11 +10,11 @@ export const EVENT_CONFIG = {
   hosts: 'Rahul Patil & Mohini Patil',
   dateDisplay: '6 January 2027',
   daySubtext: 'Wednesday Evening',
-  timeDisplay: '7:00 PM IST',
+  timeDisplay: '6:00 PM IST',
   timeSubtext: 'Cake Cutting & Dinner Celebration',
   venueDisplay: 'Shivai Hall, Poonam Nagar, Andheri East, Mumbai',
-  dateISO: '2027-01-06T19:00:00+05:30',
-  endISO: '2027-01-06T22:00:00+05:30',
+  dateISO: '2027-01-06T18:00:00+05:30',
+  endISO: '2027-01-06T21:00:00+05:30',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Shivai+Hall+Poonam+Nagar+Andheri+East+Mumbai',
   // Add 10-digit Indian mobile with 91 prefix (e.g. '919820012345') to let guests
