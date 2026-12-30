@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
+import { Phone } from 'lucide-react';
+import { EVENT_CONFIG } from './data/eventConfig';
 import { TRANSLATIONS } from './data/translations';
 import {
   CanopyLights,
@@ -86,6 +88,17 @@ export default function App() {
                 {t.hostsLabel}:{' '}
                 <strong className="font-extrabold text-white">{t.hosts}</strong>
               </p>
+              <div className="mt-3 flex justify-center">
+                <a
+                  href={EVENT_CONFIG.contactPhoneHref}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#F4C430]/60 bg-[#1E5631] px-4 py-1.5 text-sm font-extrabold text-[#F4C430] transition hover:bg-[#143D22]"
+                >
+                  <Phone className="h-4 w-4" />
+                  <span>
+                    {t.contactLabel}: {EVENT_CONFIG.contactPhoneDisplay}
+                  </span>
+                </a>
+              </div>
             </div>
           </footer>
         </main>

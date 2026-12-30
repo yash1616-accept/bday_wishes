@@ -41,6 +41,14 @@ export default function WishesSection({ t, lang }) {
 
   useEffect(() => {
     WishStore.getAll().then(setWishes);
+
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        WishStore.getAll().then(setWishes);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
   }, []);
 
   const handleSubmit = async (e) => {
@@ -74,6 +82,8 @@ export default function WishesSection({ t, lang }) {
       setThankYou(t.thankYouWish(trimmedName));
       setName('');
       setWish('');
+    } catch {
+      setError('Could not save your wish right now. Please try again.');
     } finally {
       setSubmitting(false);
     }

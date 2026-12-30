@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Phone } from 'lucide-react';
+import { EVENT_CONFIG } from '../data/eventConfig';
 import { BotanicalSprig } from './SafariArtwork';
 
 export default function WarmScrollSection({ t }) {
@@ -34,6 +36,18 @@ export default function WarmScrollSection({ t }) {
         <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-[#143D22] sm:text-2xl">
           {t.hosts}
         </p>
+
+        <div className="mt-4 flex justify-center">
+          <a
+            href={EVENT_CONFIG.contactPhoneHref}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#8B5A2B]/35 bg-white/80 px-4 py-1.5 text-sm font-extrabold text-[#1E5631] shadow-2xs transition hover:border-[#4C9A2A] hover:bg-[#EAF6DF]"
+          >
+            <Phone className="h-4 w-4 text-[#4C9A2A]" />
+            <span>
+              {t.contactLabel}: {EVENT_CONFIG.contactPhoneDisplay}
+            </span>
+          </a>
+        </div>
       </div>
 
       <div className="wood-dowel relative mx-2 h-4 rounded-full sm:mx-3" aria-hidden="true">

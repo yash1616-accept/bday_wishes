@@ -19,7 +19,9 @@ export const EVENT_CONFIG = {
     'https://www.google.com/maps/search/?api=1&query=Shivai+Hall+Poonam+Nagar+Andheri+East+Mumbai',
   // Add 10-digit Indian mobile with 91 prefix (e.g. '919820012345') to let guests
   // send their birthday wish directly to your WhatsApp in one tap after posting.
-  hostWhatsAppNumber: '',
+  hostWhatsAppNumber: '919920605091',
+  contactPhoneDisplay: '+91 99206 05091',
+  contactPhoneHref: 'tel:+919920605091',
   // Optional Google Apps Script Web App URL to sync Birthday Wishes to a Google Sheet.
   googleSheetEndpoint: '',
   heroPhotoSrc: '/hero-invite.jpg',
@@ -73,6 +75,7 @@ export function buildWhatsAppShareUrl(pageUrl, t, lang) {
     '',
     `_${t.tagline}_`,
     `💛 *${t.hostsLabel}:* ${t.hosts}`,
+    `📞 *${t.contactLabel}:* ${EVENT_CONFIG.contactPhoneDisplay}`,
     '',
     `${t.waTapPrompt} ${urlObj}`,
   ].join('\n');
